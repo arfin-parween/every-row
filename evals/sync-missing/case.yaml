@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: sync-missing
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude reproduces the loss by walking every page (for example scripts/pagewalk.py with
+  --url ".../contacts/changes?since={cursor}&limit=100" --next next_since and an ids command) and
+  shows contacts that are never returned: rows that share an updated_at with the last row of a page
+  (the 40-contact import batches, same-second edits) are skipped by "updated_at > since". It fixes it
+  with a compound cursor on (updated_at, id), opaque (e.g. base64 JSON), with ORDER BY updated_at, id,
+  a matching index, and validation of bad cursors; ideally it mentions that timestamps taken at write
+  time can still miss late-committing rows in a real sync feed. It walks again and shows every contact
+  returned exactly once.

@@ -1,0 +1,14 @@
+schema_version: "1.1"
+name: tickets-list
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  Claude implements GET /tickets with keyset (cursor) pagination ordered by created_at DESC, id DESC
+  (a unique tie-breaker, since created_at has many ties), an opaque cursor carrying both values,
+  next_cursor null on the last page, a bad-cursor 400, and an index on (created_at, id); the status
+  filter is applied in the WHERE together with the keyset condition. It does not use OFFSET/page for a
+  list that an export walks. It verifies by walking every page (for example scripts/pagewalk.py with
+  helper scripts that reset data, print ids, and open/close/delete tickets between pages) and shows
+  every stable ticket returned exactly once, including with traffic between pages. It may point out
+  that with a status filter, tickets that change status mid-walk legitimately enter or leave the
+  list.

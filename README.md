@@ -118,6 +118,10 @@ For one project only, clone it into `.claude/skills/every-row` inside that proje
 - Traffic runs between pages, not inside one query. That's what clients experience. A single SELECT already sees one consistent snapshot.
 - Rows whose sort key changes mid-walk count as stable. If your API legitimately moves them (a sync feed resending edited rows), judge those separately.
 
+## Contributing
+
+Contributions are welcome, including your first one. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to set up and check a change.
+
 ## License
 
 MIT
